@@ -1,0 +1,17 @@
+import Footer from "../components/Footer";
+import Header from "../components/Header";
+import Section from "../components/Section";
+import SocialLinks from "../components/SocialLinks";
+
+const linktreeUrl = "https://linktr.ee/aztecblockchain";
+const pillars = [["01", "Education", "Placeholder workshops and conversations that make Web3 more approachable."], ["02", "Research", "Placeholder explorations at the edge of blockchain, protocols, and policy."], ["03", "Development", "Placeholder space to turn ambitious ideas into real on-chain products."]];
+
+export default function Home() {
+  return <main id="top" className="min-h-screen overflow-hidden"><Header />
+    <Section className="pb-28 pt-24 sm:pt-32 lg:pb-36"><p className="mb-7 font-mono text-xs font-medium uppercase tracking-[0.24em] text-violet-300">San Diego State University</p><h1 className="max-w-4xl text-6xl font-semibold tracking-[-0.075em] text-white sm:text-8xl lg:text-9xl">ABG</h1><p className="mt-4 text-xl font-medium tracking-[-0.035em] text-zinc-300 sm:text-2xl">Aztec Blockchain Group</p><p className="mt-10 max-w-xl text-2xl leading-tight tracking-[-0.04em] text-zinc-100 sm:text-4xl">Making SDSU a hub for Web3 talent.</p><a className="mt-12 inline-flex rounded-full bg-violet-300 px-6 py-3.5 text-sm font-semibold text-zinc-950 transition-colors hover:bg-violet-200" href={linktreeUrl} rel="noreferrer" target="_blank">Join Us <span aria-hidden="true" className="ml-2">↗</span></a></Section>
+    <Section className="border-y border-white/10 bg-white/[0.02]" id="about"><div className="grid gap-8 md:grid-cols-[0.8fr_1.5fr]"><p className="font-mono text-xs font-medium uppercase tracking-[0.22em] text-violet-300">Who we are</p><div className="max-w-2xl text-xl leading-relaxed tracking-[-0.02em] text-zinc-300 sm:text-2xl"><p>Aztec Blockchain Group is a student community building a home for curious people at the intersection of technology, culture, and ownership.</p><p className="mt-5">We are here to learn in public, explore what is next, and create meaningful work together.</p></div></div></Section>
+    <Section id="projects"><div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"><div><p className="font-mono text-xs font-medium uppercase tracking-[0.22em] text-violet-300">Our focus</p><h2 className="mt-4 text-4xl font-semibold tracking-[-0.055em] sm:text-5xl">Three pillars.</h2></div><p className="max-w-xs text-sm leading-relaxed text-zinc-500">A simple foundation for the work we want to do at SDSU.</p></div><div className="grid gap-4 md:grid-cols-3">{pillars.map(([number, title, description]) => <article className="min-h-64 rounded-2xl border border-white/10 bg-zinc-900/50 p-7" key={title}><p className="font-mono text-xs text-violet-300">{number}</p><h3 className="mt-16 text-2xl font-medium tracking-[-0.04em]">{title}</h3><p className="mt-3 max-w-xs leading-relaxed text-zinc-400">{description}</p></article>)}</div></Section>
+    <Section className="pt-8" id="contact"><div className="rounded-2xl border border-violet-300/20 bg-violet-400/[0.06] px-7 py-10 sm:px-10 sm:py-12"><p className="font-mono text-xs font-medium uppercase tracking-[0.22em] text-violet-300">Find us</p><h2 className="mt-4 text-3xl font-semibold tracking-[-0.05em] sm:text-4xl">Follow what we are building.</h2><div className="mt-8"><SocialLinks /></div></div></Section>
+    <Footer />
+  </main>;
+}
